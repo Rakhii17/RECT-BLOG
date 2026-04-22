@@ -1,0 +1,136 @@
+/* ================= ROOT THEME ================= */
+:root {
+    --bg-main: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    --nav-bg: rgba(255, 255, 255, 0.06);
+    --text-color: #ffffff;
+    --accent: #00f5ff;
+    --blur: blur(14px);
+}
+
+/* ================= LIGHT MODE ================= */
+.light {
+    --bg-main: linear-gradient(135deg, #eef2f3, #dfe9f3);
+    --nav-bg: rgba(0, 0, 0, 0.05);
+    --text-color: #111;
+    --accent: #00c853;
+}
+
+/* ================= BODY ================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: var(--bg-main);
+    min-height: 100vh;
+    color: var(--text-color);
+    transition: background 0.5s ease;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    background: var(--nav-bg);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+
+/* ================= MENU ================= */
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+/* ================= LINKS ================= */
+.navbar a {
+    position: relative;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 17px;
+    font-weight: 500;
+    padding: 6px 4px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+/* ================= UNDERLINE ================= */
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    transform: translateX(-50%);
+    transition: 0.3s ease;
+}
+
+/* ================= HOVER ================= */
+.navbar a:hover {
+    color: var(--accent);
+    transform: translateY(-3px);
+    text-shadow: 0 0 12px var(--accent);
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* ================= ACTIVE LINK ================= */
+.navbar a.active {
+    color: var(--accent);
+}
+
+.navbar a.active::after {
+    width: 100%;
+}
+
+/* ================= CLICK EFFECT ================= */
+.navbar a:active {
+    transform: scale(0.9);
+    opacity: 0.7;
+}
+
+/* ================= BUTTON (OPTIONAL) ================= */
+.btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--accent);
+    color: #000;
+    box-shadow: 0 0 12px var(--accent);
+}
+
+/* ================= GLOBAL ================= */
+* {
+    box-sizing: border-box;
+    transition: all 0.25s ease-in-out;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .navbar ul {
+        gap: 20px;
+    }
+
+    .navbar a {
+        font-size: 15px;
+    }
+}
